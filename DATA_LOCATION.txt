@@ -1,0 +1,71 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║                    📊 DATA STORAGE LOCATION ⭐                           ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+
+🎯 YOUR DATA IS STORED HERE:
+
+    C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8\data\
+
+
+📂 Current Data Structure:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ECE484_YoloV8/
+└── data/  ⬅️ ALL DATA HERE
+    │
+    ├── hagrid_peace_data/      ⏳ DOWNLOADING (4-6 GB)
+    │   ├── annotations_test.zip
+    │   ├── annotations_train_val.zip
+    │   ├── subsample_test.zip
+    │   ├── subsample_train.zip
+    │   └── subsample_val.zip
+    │
+    ├── hagrid_peace/           ✅ Ready
+    │   └── hagrid_repo/
+    │
+    ├── [Next] yolo_peace_dataset/       (Will be created)
+    ├── [Next] traffic_data/             (Manual download)
+    └── [Next] combined_dataset/         (Final merged data)
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+📍 TO VIEW YOUR DATA:
+
+    cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8\data"
+    dir
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔍 CHECK DOWNLOAD PROGRESS:
+
+    cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8"
+    
+    dir data\hagrid_peace_data
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+📁 OTHER ORGANIZED DIRECTORIES:
+
+    scripts/    ➜  All Python scripts (11 files)
+    docs/       ➜  All documentation (10 files)
+    models/     ➜  Trained models will go here
+    results/    ➜  Inference results will go here
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+💡 REMEMBER:
+
+1. Always work from: C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8\
+2. All data is in:   data/
+3. All scripts are in: scripts/
+4. All docs are in:  docs/
+
+═══════════════════════════════════════════════════════════════════════════
+
