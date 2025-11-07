@@ -1,0 +1,29 @@
+# Requirements for YOLO Peace Gesture Training
+# Python 3.8+
+
+# Core dependencies
+ultralytics>=8.3.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Data processing
+numpy>=1.24.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+pyyaml>=6.0
+
+# Progress bars and utilities
+tqdm>=4.66.0
+requests>=2.31.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# For HaGRID download
+gitpython>=3.1.0
+
+# JAX (optional - for JAX-based preprocessing)
+# jax>=0.4.0
+# jaxlib>=0.4.0
+
