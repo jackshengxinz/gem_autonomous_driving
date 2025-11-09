@@ -27,7 +27,7 @@ echo "======================================================================"
 echo "Step 1: Download HaGRID Peace Gestures"
 echo "======================================================================"
 if [ ! -d "$HAGRID_DIR" ]; then
-    python download_hagrid_peace.py \
+    python tools/download_hagrid_peace.py \
         --output_dir "$HAGRID_DIR" \
         --gestures peace peace_inverted \
         --dataset_type subsample
@@ -41,7 +41,7 @@ echo "======================================================================"
 echo "Step 2: Convert HaGRID to YOLO Format"
 echo "======================================================================"
 if [ ! -d "$YOLO_PEACE_DIR" ]; then
-    python convert_hagrid_to_yolo.py \
+    python tools/convert_hagrid_to_yolo.py \
         --hagrid_dir "$HAGRID_DIR" \
         --output_dir "$YOLO_PEACE_DIR" \
         --gestures peace peace_inverted
@@ -54,7 +54,7 @@ echo ""
 echo "======================================================================"
 echo "Step 3: Prepare Traffic Sign and Cone Datasets"
 echo "======================================================================"
-python download_traffic_datasets.py \
+python tools/download_traffic_datasets.py \
     --output_dir "$TRAFFIC_DIR" \
     --create_instructions
 
@@ -83,7 +83,7 @@ echo ""
 echo "======================================================================"
 echo "Step 4: Merge All Datasets"
 echo "======================================================================"
-python merge_datasets.py \
+python tools/merge_datasets.py \
     --hagrid "$YOLO_PEACE_DIR" \
     --stop_signs "$STOP_SIGNS_DIR" \
     --traffic_cones "$TRAFFIC_CONES_DIR" \
@@ -122,7 +122,7 @@ echo "Trained model: $PROJECT_NAME/$EXPERIMENT_NAME/weights/best.pt"
 echo ""
 echo "Next steps:"
 echo "  1. Test on images: python train_combined_detector.py --mode test --weights $PROJECT_NAME/$EXPERIMENT_NAME/weights/best.pt --test_images image.jpg"
-echo "  2. Export model: python train_yolo_peace.py --mode export --weights $PROJECT_NAME/$EXPERIMENT_NAME/weights/best.pt"
+echo "  2. Export model: python tools/train_yolo_peace.py --mode export --weights $PROJECT_NAME/$EXPERIMENT_NAME/weights/best.pt"
 echo "  3. Deploy for inference"
 echo ""
 

@@ -13,7 +13,7 @@ pip install -r requirements_peace_training.txt
 ### 2. Download Peace Gestures (Reduced Size)
 
 ```bash
-python download_hagrid_peace.py \
+python tools/download_hagrid_peace.py \
     --output_dir hagrid_peace \
     --dataset_type subsample
 ```
@@ -23,7 +23,7 @@ python download_hagrid_peace.py \
 ### 3. Convert to YOLO Format
 
 ```bash
-python convert_hagrid_to_yolo.py \
+python tools/convert_hagrid_to_yolo.py \
     --hagrid_dir hagrid_peace \
     --output_dir yolo_peace_dataset
 ```
@@ -43,7 +43,7 @@ If you already have YOLO format datasets for stop signs and cones, skip to step 
 ### 5. Merge All Datasets
 
 ```bash
-python merge_datasets.py \
+python tools/merge_datasets.py \
     --hagrid yolo_peace_dataset \
     --stop_signs path/to/stop_signs \
     --traffic_cones path/to/cones \
@@ -103,7 +103,7 @@ python train_combined_detector.py --batch 8 --model yolo11n.pt
 **Slow download?**
 ```bash
 # Use subsample instead of full dataset
-python download_hagrid_peace.py --dataset_type subsample
+python tools/download_hagrid_peace.py --dataset_type subsample
 ```
 
 **Missing traffic datasets?**

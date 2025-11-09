@@ -7,16 +7,16 @@
 ```
 ECE484_YoloV8/
 ├── 📄 Training Scripts
-│   ├── download_hagrid_peace.py         # Download HaGRID gestures
-│   ├── simple_download_hagrid.py        # Simple alternative downloader
-│   ├── convert_hagrid_to_yolo.py        # Convert to YOLO format
-│   ├── download_traffic_datasets.py     # Traffic dataset guide
-│   ├── merge_datasets.py                # Merge multiple datasets
+│   ├── tools/download_hagrid_peace.py         # Download HaGRID gestures
+│   ├── tools/simple_download_hagrid.py        # Simple alternative downloader
+│   ├── tools/convert_hagrid_to_yolo.py        # Convert to YOLO format
+│   ├── tools/download_traffic_datasets.py     # Traffic dataset guide
+│   ├── tools/merge_datasets.py                # Merge multiple datasets
 │   ├── train_combined_detector.py       # Train 4-class detector
-│   ├── train_yolo_peace.py             # Train peace-only detector
+│   ├── tools/train_yolo_peace.py             # Train peace-only detector
 │   ├── run_inference.py                 # Run predictions
-│   ├── verify_datasets.py               # Verify dataset structure
-│   └── example_usage.py                 # Usage examples
+│   ├── tools/verify_datasets.py               # Verify dataset structure
+│   └── tools/example_usage.py                 # Usage examples
 │
 ├── 📚 Documentation
 │   ├── README.md                        # Main overview
@@ -70,7 +70,7 @@ Once download completes (you'll see 5 .zip files in `hagrid_peace_data/`), extra
 python -c "import zipfile; from pathlib import Path; [zipfile.ZipFile(z).extractall('hagrid_peace_data') for z in Path('hagrid_peace_data').glob('*.zip')]"
 
 # Then convert to YOLO format
-python convert_hagrid_to_yolo.py \
+python tools/convert_hagrid_to_yolo.py \
     --hagrid_dir hagrid_peace_data \
     --output_dir yolo_peace_dataset \
     --gestures peace peace_inverted
@@ -89,7 +89,7 @@ python convert_hagrid_to_yolo.py \
 ### 5. Merge Datasets
 
 ```bash
-python merge_datasets.py \
+python tools/merge_datasets.py \
     --hagrid yolo_peace_dataset \
     --stop_signs traffic_data/stop_signs \
     --traffic_cones traffic_data/traffic_cones \
@@ -110,7 +110,7 @@ python train_combined_detector.py \
 ### 7. Run Inference
 
 ```bash
-python run_inference.py \
+python scripts/run_inference.py \
     --model combined_detector_training/multi_class_detector/weights/best.pt \
     --source test_image.jpg
 ```
@@ -176,11 +176,12 @@ Trains a single YOLO model to detect **4 classes**:
 - **Read** `QUICKSTART.md` for step-by-step guide
 - **Check** `DOWNLOAD_GUIDE.md` for download issues
 - **Review** `README_COMBINED_DETECTOR.md` for troubleshooting
-- **See** `example_usage.py` for code examples
+- **See** `tools/example_usage.py` for code examples
 
 ---
 
 **Working directory**: `C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8`
 
 All scripts should be run from this directory!
+
 

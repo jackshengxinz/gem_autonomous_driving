@@ -114,7 +114,7 @@ C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8\data\
 
 3. **yolo_peace_dataset/** - ⏳ Not created yet (next step)
    - Will be at: `data/yolo_peace_dataset/`
-   - Created by: `scripts/convert_hagrid_to_yolo.py`
+   - Created by: `tools/convert_hagrid_to_yolo.py`
 
 4. **traffic_data/** - ⏳ Manual download needed
    - Will be at: `data/traffic_data/`
@@ -122,7 +122,7 @@ C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8\data\
 
 5. **combined_dataset/** - ⏳ Not created yet (final step)
    - Will be at: `data/combined_dataset/`
-   - Created by: `scripts/merge_datasets.py`
+   - Created by: `tools/merge_datasets.py`
 
 ---
 
@@ -172,7 +172,7 @@ print('All extracted!')
 ```bash
 cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8"
 
-python scripts/convert_hagrid_to_yolo.py `
+python tools/convert_hagrid_to_yolo.py `
     --hagrid_dir data/hagrid_peace_data `
     --output_dir data/yolo_peace_dataset `
     --gestures peace peace_inverted
@@ -183,7 +183,7 @@ python scripts/convert_hagrid_to_yolo.py `
 ```bash
 cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8"
 
-python scripts/merge_datasets.py `
+python tools/merge_datasets.py `
     --hagrid data/yolo_peace_dataset `
     --stop_signs data/traffic_data/stop_signs `
     --traffic_cones data/traffic_data/traffic_cones `
@@ -274,9 +274,9 @@ dir
 │  Next Steps:                                                │
 │  1. Wait for download (check: data/hagrid_peace_data/)     │
 │  2. Extract archives                                        │
-│  3. Run: scripts/convert_hagrid_to_yolo.py                 │
+│  3. Run: tools/convert_hagrid_to_yolo.py                 │
 │  4. Download traffic datasets to data/traffic_data/        │
-│  5. Run: scripts/merge_datasets.py                         │
+│  5. Run: tools/merge_datasets.py                         │
 │  6. Run: scripts/train_combined_detector.py                │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -305,4 +305,5 @@ cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8"
 ```
 
 Then access data, scripts, or docs from there!
+
 

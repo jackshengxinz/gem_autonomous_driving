@@ -1,5 +1,5 @@
 """
-Train YOLO model on combined dataset: peace gestures, stop signs, and traffic cones.
+Train YOLO model on combined dataset: gestures, stop signs, and traffic cones.
 Multi-class object detection with transfer learning.
 """
 
@@ -87,10 +87,9 @@ def train_combined_detector(
     print(f"Loading pretrained model: {model_name}")
     print(f"{'='*60}")
     print(f"Target classes: {num_classes}")
-    print(f"  0: peace")
-    print(f"  1: peace_inverted")
-    print(f"  2: stop_sign")
-    print(f"  3: traffic_cone")
+    print(f"  0: gesture")
+    print(f"  1: stop_sign")
+    print(f"  2: traffic_cone")
     
     # Load model
     model = YOLO(model_name)
@@ -107,7 +106,7 @@ def train_combined_detector(
         'exist_ok': True,
         'pretrained': True,
         'optimizer': 'AdamW',
-        'lr0': 0.01,  # Initial learning rate
+        'lr0': 0.001,  # Initial learning rate (reduced from 0.01 to prevent NaN)
         'lrf': 0.01,  # Final learning rate factor
         'momentum': 0.937,
         'weight_decay': 0.0005,
@@ -117,6 +116,7 @@ def train_combined_detector(
         'box': 7.5,  # Box loss gain
         'cls': 0.5,  # Class loss gain
         'dfl': 1.5,  # DFL loss gain
+        'close_mosaic': 10,  # Disable mosaic in last 10 epochs
         'pose': 12.0,
         'kobj': 1.0,
         'label_smoothing': 0.0,
@@ -126,12 +126,12 @@ def train_combined_detector(
         'hsv_v': 0.4,    # HSV-Value augmentation
         'degrees': 0.0,  # Rotation augmentation
         'translate': 0.1,  # Translation augmentation
-        'scale': 0.5,    # Scale augmentation
+        'scale': 0.3,    # Scale augmentation (reduced to prevent NaN)
         'shear': 0.0,    # Shear augmentation
         'perspective': 0.0,  # Perspective augmentation
         'flipud': 0.0,   # Vertical flip probability
         'fliplr': 0.5,   # Horizontal flip probability
-        'mosaic': 1.0,   # Mosaic augmentation probability
+        'mosaic': 0.5,   # Mosaic augmentation probability (reduced to prevent NaN)
         'mixup': 0.0,    # Mixup augmentation probability
         'copy_paste': 0.0,  # Copy-paste augmentation
         'verbose': True,
@@ -167,7 +167,7 @@ def train_combined_detector(
     print(f"\n{'='*60}")
     print(f"Starting Training")
     print(f"{'='*60}")
-    print(f"Multi-class detection: peace gestures + traffic objects")
+    print(f"Multi-class detection: gestures + traffic objects")
     
     results = model.train(**training_config)
     
@@ -220,7 +220,7 @@ def validate_detector(
     
     # Per-class metrics
     if hasattr(results.box, 'maps'):
-        class_names = ['peace', 'peace_inverted', 'stop_sign', 'traffic_cone']
+        class_names = ['gesture', 'stop_sign', 'traffic_cone']
         print(f"\nPer-class mAP50:")
         for i, (name, map_val) in enumerate(zip(class_names, results.box.maps)):
             print(f"    {name}: {map_val:.4f}")
@@ -250,10 +250,9 @@ def test_inference(
     model = YOLO(model_path)
     
     class_names = {
-        0: 'peace',
-        1: 'peace_inverted',
-        2: 'stop_sign',
-        3: 'traffic_cone'
+        0: 'gesture',
+        1: 'stop_sign',
+        2: 'traffic_cone'
     }
     
     save_path = Path(save_dir)
@@ -293,7 +292,7 @@ def main():
     parser.add_argument(
         "--dataset",
         type=str,
-        default="combined_dataset/dataset.yaml",
+        default="data/combined_dataset/dataset.yaml",
         help="Path to combined dataset YAML"
     )
     

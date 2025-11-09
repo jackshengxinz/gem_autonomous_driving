@@ -100,7 +100,7 @@ print('All files extracted!')
 ```bash
 cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8"
 
-python convert_hagrid_to_yolo.py `
+python tools/convert_hagrid_to_yolo.py `
     --hagrid_dir hagrid_peace_data `
     --output_dir yolo_peace_dataset `
     --gestures peace peace_inverted
@@ -134,7 +134,7 @@ python convert_hagrid_to_yolo.py `
 ```bash
 cd "C:\Users\13652\OneDrive\桌面\ECE484_yolo\ECE484_YoloV8"
 
-python merge_datasets.py `
+python tools/merge_datasets.py `
     --hagrid yolo_peace_dataset `
     --stop_signs traffic_data/stop_signs `
     --traffic_cones traffic_data/traffic_cones `
@@ -277,4 +277,5 @@ pip install -r requirements_peace_training.txt --upgrade
 
 **Last Updated**: During file organization  
 **Next Check**: Monitor download progress in `hagrid_peace_data/`
+
 

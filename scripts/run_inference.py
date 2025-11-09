@@ -34,22 +34,21 @@ def run_inference(
     # Load model
     print(f"Loading model: {model_path}")
     model = YOLO(model_path)
-    
-    # Class names
-    class_names = {
-        0: 'peace',
-        1: 'peace_inverted',
-        2: 'stop_sign',
-        3: 'traffic_cone'
-    }
-    
-    # Class colors (BGR format for OpenCV)
-    class_colors = {
-        0: (0, 255, 0),      # Green for peace
-        1: (0, 255, 255),    # Yellow for peace_inverted
-        2: (0, 0, 255),      # Red for stop_sign
-        3: (255, 165, 0)     # Orange for traffic_cone
-    }
+
+    # Auto-load class names from model; fallback to indices
+    names = getattr(getattr(model, 'model', model), 'names', None)
+    if not isinstance(names, dict):
+        try:
+            # Attempt to get names from a quick dry run
+            names = getattr(model, 'names', None)
+        except Exception:
+            names = None
+    if not isinstance(names, dict):
+        nc = int(getattr(getattr(model, 'model', model), 'nc', 0) or 0)
+        names = {i: f'class_{i}' for i in range(nc)}
+
+    # Deterministic per-class colors (BGR) for optional drawing
+    class_colors = {i: (int(37 * i) % 256, int(17 * i) % 256, int(97 * i) % 256) for i in names.keys()}
     
     print(f"Running inference on: {source}")
     print(f"Confidence threshold: {conf}")
@@ -73,7 +72,7 @@ def run_inference(
     print(f"{'='*60}")
     
     total_detections = 0
-    class_counts = {name: 0 for name in class_names.values()}
+    class_counts = {name: 0 for name in names.values()}
     
     for i, result in enumerate(results):
         boxes = result.boxes
@@ -86,7 +85,7 @@ def run_inference(
             for box in boxes:
                 cls = int(box.cls[0])
                 conf_val = float(box.conf[0])
-                class_name = class_names.get(cls, f"class_{cls}")
+                class_name = names.get(cls, f"class_{cls}")
                 class_counts[class_name] += 1
                 
                 xyxy = box.xyxy[0].cpu().numpy()
@@ -120,21 +119,20 @@ def run_webcam_demo(
     """
     print(f"Loading model: {model_path}")
     model = YOLO(model_path)
-    
-    # Class names and colors
-    class_names = {
-        0: 'peace',
-        1: 'peace_inverted',
-        2: 'stop_sign',
-        3: 'traffic_cone'
-    }
-    
-    class_colors = {
-        0: (0, 255, 0),
-        1: (0, 255, 255),
-        2: (0, 0, 255),
-        3: (255, 165, 0)
-    }
+
+    # Auto-load class names from model; fallback to indices
+    names = getattr(getattr(model, 'model', model), 'names', None)
+    if not isinstance(names, dict):
+        try:
+            names = getattr(model, 'names', None)
+        except Exception:
+            names = None
+    if not isinstance(names, dict):
+        nc = int(getattr(getattr(model, 'model', model), 'nc', 0) or 0)
+        names = {i: f'class_{i}' for i in range(nc)}
+
+    # Deterministic per-class colors (BGR) for drawing
+    class_colors = {i: (int(37 * i) % 256, int(17 * i) % 256, int(97 * i) % 256) for i in names.keys()}
     
     # Open webcam
     cap = cv2.VideoCapture(camera_id)
@@ -169,7 +167,7 @@ def run_webcam_demo(
                 # Get class and confidence
                 cls = int(box.cls[0])
                 conf_val = float(box.conf[0])
-                class_name = class_names.get(cls, f"class_{cls}")
+                class_name = names.get(cls, f"class_{cls}")
                 color = class_colors.get(cls, (255, 255, 255))
                 
                 # Draw bounding box

@@ -39,7 +39,7 @@ python -c "from ultralytics import YOLO; print('Ultralytics installed successful
 Download only `peace` and `peace_inverted` gestures from HaGRID:
 
 ```bash
-python download_hagrid_peace.py \
+python tools/download_hagrid_peace.py \
     --output_dir hagrid_peace \
     --gestures peace peace_inverted \
     --dataset_type subsample
@@ -57,7 +57,7 @@ python download_hagrid_peace.py \
 Convert HaGRID annotations to YOLO format:
 
 ```bash
-python convert_hagrid_to_yolo.py \
+python tools/convert_hagrid_to_yolo.py \
     --hagrid_dir hagrid_peace \
     --output_dir yolo_peace_dataset \
     --gestures peace peace_inverted
@@ -82,7 +82,7 @@ yolo_peace_dataset/
 Fine-tune YOLO11 on peace gestures:
 
 ```bash
-python train_yolo_peace.py \
+python tools/train_yolo_peace.py \
     --dataset yolo_peace_dataset/dataset.yaml \
     --model yolo11n.pt \
     --epochs 100 \
@@ -117,7 +117,7 @@ python train_yolo_peace.py \
 Validate trained model on test set:
 
 ```bash
-python train_yolo_peace.py \
+python tools/train_yolo_peace.py \
     --mode validate \
     --weights yolo_peace_training/peace_detector/weights/best.pt \
     --dataset yolo_peace_dataset/dataset.yaml
@@ -128,7 +128,7 @@ python train_yolo_peace.py \
 Export for deployment:
 
 ```bash
-python train_yolo_peace.py \
+python tools/train_yolo_peace.py \
     --mode export \
     --weights yolo_peace_training/peace_detector/weights/best.pt \
     --export_format onnx
@@ -142,28 +142,28 @@ python train_yolo_peace.py \
 
 ```bash
 # Quick training with nano model
-python train_yolo_peace.py --model yolo11n.pt --epochs 50 --batch 32
+python tools/train_yolo_peace.py --model yolo11n.pt --epochs 50 --batch 32
 ```
 
 ### High Accuracy Training
 
 ```bash
 # Use medium model with more epochs
-python train_yolo_peace.py --model yolo11m.pt --epochs 200 --batch 16
+python tools/train_yolo_peace.py --model yolo11m.pt --epochs 200 --batch 16
 ```
 
 ### CPU Training
 
 ```bash
 # Train on CPU (slower but no GPU required)
-python train_yolo_peace.py --device cpu --batch 8 --epochs 50
+python tools/train_yolo_peace.py --device cpu --batch 8 --epochs 50
 ```
 
 ### Multi-GPU Training
 
 ```bash
 # Use multiple GPUs
-python train_yolo_peace.py --device 0,1,2,3 --batch 64
+python tools/train_yolo_peace.py --device 0,1,2,3 --batch 64
 ```
 
 ## Inference
@@ -241,17 +241,17 @@ After conversion, you'll have approximately:
 
 ```bash
 # Reduce batch size
-python train_yolo_peace.py --batch 8
+python tools/train_yolo_peace.py --batch 8
 
 # Or use smaller model
-python train_yolo_peace.py --model yolo11n.pt --batch 8
+python tools/train_yolo_peace.py --model yolo11n.pt --batch 8
 ```
 
 ### Slow Download
 
 ```bash
 # Use subsample dataset instead of full
-python download_hagrid_peace.py --dataset_type subsample
+python tools/download_hagrid_peace.py --dataset_type subsample
 ```
 
 ### Missing Annotations
@@ -267,16 +267,16 @@ Make sure annotations are downloaded:
 python -c "import torch; print(torch.cuda.is_available())"
 
 # Use CPU if GPU unavailable
-python train_yolo_peace.py --device cpu
+python tools/train_yolo_peace.py --device cpu
 ```
 
 ## File Structure
 
 ```
 .
-├── download_hagrid_peace.py      # Download HaGRID subset
-├── convert_hagrid_to_yolo.py     # Convert to YOLO format
-├── train_yolo_peace.py           # Train YOLO model
+├── tools/download_hagrid_peace.py      # Download HaGRID subset
+├── tools/convert_hagrid_to_yolo.py     # Convert to YOLO format
+├── tools/train_yolo_peace.py           # Train YOLO model
 ├── requirements_peace_training.txt
 ├── README_PEACE_TRAINING.md
 │
@@ -350,4 +350,5 @@ For issues:
 1. Check this README's troubleshooting section
 2. Refer to [Ultralytics documentation](https://docs.ultralytics.com)
 3. Visit [HaGRID repository](https://github.com/hukenovs/hagrid)
+
 

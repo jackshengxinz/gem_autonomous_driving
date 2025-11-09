@@ -42,7 +42,7 @@ chmod +x run_complete_workflow.sh
 #### Step 1: Download Peace Gestures from HaGRID
 
 ```bash
-python download_hagrid_peace.py \
+python tools/download_hagrid_peace.py \
     --output_dir hagrid_peace \
     --gestures peace peace_inverted \
     --dataset_type subsample
@@ -53,7 +53,7 @@ python download_hagrid_peace.py \
 #### Step 2: Convert HaGRID to YOLO Format
 
 ```bash
-python convert_hagrid_to_yolo.py \
+python tools/convert_hagrid_to_yolo.py \
     --hagrid_dir hagrid_peace \
     --output_dir yolo_peace_dataset \
     --gestures peace peace_inverted
@@ -62,7 +62,7 @@ python convert_hagrid_to_yolo.py \
 #### Step 3: Download Traffic Datasets
 
 ```bash
-python download_traffic_datasets.py --output_dir traffic_data
+python tools/download_traffic_datasets.py --output_dir traffic_data
 ```
 
 This creates `traffic_data/DOWNLOAD_INSTRUCTIONS.md` with detailed instructions.
@@ -99,7 +99,7 @@ oidv4 downloader --classes "Stop sign" --type_csv train --limit 2000
 #### Step 4: Merge All Datasets
 
 ```bash
-python merge_datasets.py \
+python tools/merge_datasets.py \
     --hagrid yolo_peace_dataset \
     --stop_signs path/to/stop_signs_dataset \
     --traffic_cones path/to/traffic_cones_dataset \
@@ -486,4 +486,6 @@ After training your model:
 
 Happy detecting! 🚀
 ```
+
+
 

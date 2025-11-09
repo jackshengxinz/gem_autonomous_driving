@@ -21,13 +21,13 @@ Train a single YOLO model to detect **4 classes**:
 pip install -r requirements_peace_training.txt
 
 # 2. Download peace gestures (5-10GB instead of 82GB!)
-python download_hagrid_peace.py --dataset_type subsample
+python tools/download_hagrid_peace.py --dataset_type subsample
 
 # 3. Convert to YOLO format
-python convert_hagrid_to_yolo.py
+python tools/convert_hagrid_to_yolo.py
 
 # 4. Download traffic datasets (follow instructions)
-python download_traffic_datasets.py
+python tools/download_traffic_datasets.py
 
 # 5. Merge all datasets
 python merge_datasets.py \
@@ -39,7 +39,7 @@ python merge_datasets.py \
 python train_combined_detector.py --epochs 150
 
 # 7. Run inference
-python run_inference.py --model path/to/best.pt --source test.jpg
+python scripts/run_inference.py --model path/to/best.pt --source test.jpg
 ```
 
 **See [QUICKSTART.md](QUICKSTART.md) for detailed 5-minute setup guide.**
@@ -59,10 +59,10 @@ python run_inference.py --model path/to/best.pt --source test.jpg
 
 | Script | Purpose |
 |--------|---------|
-| `download_hagrid_peace.py` | Download peace gestures from HaGRID (selective, reduced size) |
-| `convert_hagrid_to_yolo.py` | Convert HaGRID annotations to YOLO format |
-| `download_traffic_datasets.py` | Instructions for downloading traffic datasets |
-| `merge_datasets.py` | Merge multiple YOLO datasets into one |
+| `tools/download_hagrid_peace.py` | Download peace gestures from HaGRID (selective, reduced size) |
+| `tools/convert_hagrid_to_yolo.py` | Convert HaGRID annotations to YOLO format |
+| `tools/download_traffic_datasets.py` | Instructions for downloading traffic datasets |
+| `tools/merge_datasets.py` | Merge multiple YOLO datasets into one |
 | `train_combined_detector.py` | Train multi-class detector |
 | `run_inference.py` | Run inference on images/videos/webcam |
 | `verify_datasets.py` | Verify dataset structure and statistics |
@@ -71,7 +71,7 @@ python run_inference.py --model path/to/best.pt --source test.jpg
 
 | Script | Purpose |
 |--------|---------|
-| `train_yolo_peace.py` | Train on peace gestures only (single-class) |
+| `tools/train_yolo_peace.py` | Train on peace gestures only (single-class) |
 | `run_complete_workflow.sh` | Automated end-to-end workflow |
 
 ## 🎓 Usage Examples
@@ -314,4 +314,6 @@ For help:
 **Need details?** → [README_COMBINED_DETECTOR.md](README_COMBINED_DETECTOR.md)
 
 **Technical info?** → [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)
+
+
 

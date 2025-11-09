@@ -26,7 +26,7 @@ python -c "from pathlib import Path; p = Path('hagrid_peace_data'); print(f'Down
 ### Step 2: Convert to YOLO Format (Filter for Peace Gestures Only)
 
 ```bash
-python convert_hagrid_to_yolo.py \
+python tools/convert_hagrid_to_yolo.py \
     --hagrid_dir hagrid_peace_data \
     --output_dir yolo_peace_dataset \
     --gestures peace peace_inverted
@@ -191,4 +191,6 @@ python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}'); 
 ---
 
 **Monitor progress**: Check the `hagrid_peace_data/` directory periodically
+
+
 

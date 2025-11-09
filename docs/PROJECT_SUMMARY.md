@@ -14,10 +14,10 @@ Fine-tune YOLO models to detect 4 classes:
 
 | Script | Purpose | Key Features |
 |--------|---------|--------------|
-| `download_hagrid_peace.py` | Download peace gestures from HaGRID | Selective download (~5-10GB vs 82GB) |
-| `convert_hagrid_to_yolo.py` | Convert HaGRID to YOLO format | Handles bbox conversion, class mapping |
-| `download_traffic_datasets.py` | Guide for traffic datasets | Instructions for COCO, Open Images, Roboflow |
-| `merge_datasets.py` | Merge multiple YOLO datasets | Unified class mapping, preserves splits |
+| `tools/download_hagrid_peace.py` | Download peace gestures from HaGRID | Selective download (~5-10GB vs 82GB) |
+| `tools/convert_hagrid_to_yolo.py` | Convert HaGRID to YOLO format | Handles bbox conversion, class mapping |
+| `tools/download_traffic_datasets.py` | Guide for traffic datasets | Instructions for COCO, Open Images, Roboflow |
+| `tools/merge_datasets.py` | Merge multiple YOLO datasets | Unified class mapping, preserves splits |
 | `train_combined_detector.py` | Train multi-class detector | Transfer learning, validation, export |
 | `train_yolo_peace.py` | Train peace gestures only | Single-class training option |
 | `verify_datasets.py` | Verify dataset structure | Check images, labels, class distribution |
@@ -111,8 +111,8 @@ Fine-tune YOLO models to detect 4 classes:
 
 ```bash
 # Download and train on peace gestures only
-python download_hagrid_peace.py --dataset_type subsample
-python convert_hagrid_to_yolo.py
+python tools/download_hagrid_peace.py --dataset_type subsample
+python tools/convert_hagrid_to_yolo.py
 python train_yolo_peace.py --epochs 100
 ```
 
@@ -245,7 +245,7 @@ for r in results:
 ### Add More Classes
 
 1. Download additional datasets in YOLO format
-2. Update class mapping in `merge_datasets.py`:
+2. Update class mapping in `tools/merge_datasets.py`:
    ```python
    class_mapping = {
        'peace': 0,
@@ -327,4 +327,5 @@ For questions or issues:
 ---
 
 **Ready to start?** See `QUICKSTART.md` for 5-minute setup guide!
+
 
