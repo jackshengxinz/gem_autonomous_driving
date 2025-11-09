@@ -20,7 +20,6 @@ Thumbs.db
 combined_detector_training/
 runs/
 inference_results/
-saved_models/
 
 # Weights and checkpoints (uncomment to ignore)
 # *.pt
