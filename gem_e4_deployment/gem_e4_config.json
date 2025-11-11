@@ -1,0 +1,40 @@
+{
+  "model": {
+    "path": "saved_models/multi_class_detector_best.pt",
+    "conf_threshold": 0.5,
+    "iou_threshold": 0.4,
+    "img_size": 640
+  },
+  "camera": {
+    "source": "0",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "notes": "Use '0' for USB camera, or 'rtsp://...' for IP camera"
+  },
+  "logging": {
+    "enable": true,
+    "log_directory": "gem_e4_logs",
+    "log_interval_frames": 30
+  },
+  "video": {
+    "save_video": false,
+    "output_format": "mp4v",
+    "fps": 20
+  },
+  "display": {
+    "enable": true,
+    "show_labels": true,
+    "overlay_transparency": 0.4
+  },
+  "performance": {
+    "window_size": 30,
+    "target_fps": 30
+  },
+  "vehicle": {
+    "name": "GEM E4",
+    "deployment_location": "Campus/Test Track",
+    "notes": "Configuration for GEM E4 autonomous vehicle"
+  }
+}
+
