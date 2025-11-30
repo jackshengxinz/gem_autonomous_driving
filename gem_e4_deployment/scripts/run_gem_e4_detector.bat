@@ -6,8 +6,11 @@ echo GEM E4 YOLO Detector Launcher
 echo ====================================
 echo.
 
-REM Default configuration
-set MODEL=saved_models\multi_class_detector_best.pt
+REM Navigate to parent directory (gem_e4_deployment)
+cd /d "%~dp0.."
+
+REM Default configuration (relative to ECE484_YoloV8 root)
+set MODEL=..\saved_models\multi_class_detector_best.pt
 set CAMERA=0
 set CONF=0.5
 set IOU=0.4

@@ -6,8 +6,11 @@ echo "GEM E4 YOLO Detector Launcher"
 echo "===================================="
 echo
 
-# Default configuration
-MODEL="${1:-saved_models/multi_class_detector_best.pt}"
+# Navigate to parent directory (gem_e4_deployment)
+cd "$(dirname "$0")/.." || exit 1
+
+# Default configuration (relative to ECE484_YoloV8 root)
+MODEL="${1:-../saved_models/multi_class_detector_best.pt}"
 CAMERA="${2:-0}"
 CONF="${3:-0.5}"
 IOU="${4:-0.4}"
