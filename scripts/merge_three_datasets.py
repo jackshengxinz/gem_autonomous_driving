@@ -6,7 +6,7 @@ Creates a unified dataset for 3-class detection.
 import shutil
 from pathlib import Path
 from tqdm import tqdm
-from typing import Dict, List
+from typing import List, Union
 import argparse
 import yaml
 from sklearn.utils import shuffle
@@ -15,10 +15,17 @@ from sklearn.utils import shuffle
 class ThreeClassDatasetMerger:
     """Merge gesture, stop_sign, and traffic_cone datasets."""
     
-    def __init__(self, output_dir: str = "data/combined_dataset"):
+    def __init__(self, output_dir: str = "data/combined_dataset", data_root: Union[str, Path, None] = None):
         """Initialize merger with 3-class mapping."""
-        self.output_dir = Path(output_dir)
+        self.script_dir = Path(__file__).resolve().parent
+        self.project_root = self.script_dir.parent
+        self.output_dir = self._resolve_repo_path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.data_root = self._resolve_repo_path(data_root) if data_root else self.project_root / "data"
+        
+        print(f"Project root: {self.project_root}")
+        print(f"Data root: {self.data_root}")
+        print(f"Output dir: {self.output_dir}")
         
         # Class mapping for 3 classes
         self.class_mapping = {
@@ -30,6 +37,12 @@ class ThreeClassDatasetMerger:
         print(f"Class mapping ({len(self.class_mapping)} classes):")
         for name, idx in self.class_mapping.items():
             print(f"  {idx}: {name}")
+    
+    def _resolve_repo_path(self, path_value: Union[str, Path]):
+        path = Path(path_value)
+        if path.is_absolute():
+            return path
+        return (self.project_root / path).resolve()
     
     def merge_dataset(
         self,
@@ -158,7 +171,7 @@ names:
         print("="*60)
         
         # Merge gesture dataset
-        gesture_path = Path("data/gesture_yolo")
+        gesture_path = self.data_root / "gesture_dataset"
         if gesture_path.exists():
             self.merge_dataset(
                 dataset_path=gesture_path,
@@ -167,10 +180,10 @@ names:
                 target_class_id=0   # gesture is class 0 in combined
             )
         else:
-            print("WARNING: gesture_yolo not found!")
+            print("WARNING: gesture_dataset not found!")
         
         # Merge stop sign dataset
-        stop_sign_path = Path("data/stop_sign_yolo")
+        stop_sign_path = self.data_root / "stop_sign_yolo"
         if stop_sign_path.exists():
             self.merge_dataset(
                 dataset_path=stop_sign_path,
@@ -182,7 +195,7 @@ names:
             print("WARNING: stop_sign_yolo not found!")
         
         # Merge traffic cone dataset
-        traffic_cone_path = Path("data/traffic_cone_dataset")
+        traffic_cone_path = self.data_root / "traffic_cone_dataset"
         if traffic_cone_path.exists():
             self.merge_dataset(
                 dataset_path=traffic_cone_path,
@@ -221,10 +234,16 @@ def main():
         default="data/combined_dataset",
         help="Output directory for combined dataset"
     )
+    parser.add_argument(
+        "--data-root",
+        type=str,
+        default=None,
+        help="Root directory containing gesture, stop_sign, and traffic_cone datasets"
+    )
     
     args = parser.parse_args()
     
-    merger = ThreeClassDatasetMerger(output_dir=args.output)
+    merger = ThreeClassDatasetMerger(output_dir=args.output, data_root=args.data_root)
     merger.merge_all()
 
 

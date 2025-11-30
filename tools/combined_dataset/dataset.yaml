@@ -1,0 +1,9 @@
+path: C:\Users\gaoji\OneDrive\Desktop\ECE484_final_project\yolo\ECE484_YoloV8\tools\combined_dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  peace: 0
+  peace_inverted: 1
+  stop_sign: 2
+  traffic_cone: 3
