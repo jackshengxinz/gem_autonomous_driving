@@ -1,2 +1,0 @@
-[2025-11-11T18:00:17.476089] [INFO] Session started
-[2025-11-11T18:00:28.289349] [INFO] Session ended
