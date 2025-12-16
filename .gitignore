@@ -1,25 +1,56 @@
-# Project data (do not push large datasets)
-data/
-
-# Python cache
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+*.manifest
+*.spec
 
-# Label/image caches
-*.cache
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
 
-# IDE settings
+# IDE
+.idea/
 .vscode/
-*.code-workspace
+*.swp
+*.swo
+*~
 
-# OS files
-Thumbs.db
+# OS
 .DS_Store
+Thumbs.db
 
-# Training outputs
-combined_detector_training/
+# YOLO/ML
 runs/
-inference_results/
+wandb/
+*.onnx
+*.engine
+*.trt
 
-# Weights and checkpoints (uncomment to ignore)
+# ROS2
+install/
+build/
+log/
+*.bag
+
+# Logs
+*.log
+gem_e4_logs/
+
+# Large files (add to git-lfs if needed)
 # *.pt
+# *.pth
+
+# Temporary files
+*.tmp
+*.temp
